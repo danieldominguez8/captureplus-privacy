@@ -28,6 +28,13 @@ grep -q "We never receive them" <<<"$PAGE" || fail "recordings-stay-local statem
 grep -q "Screen Recording" <<<"$PAGE" || fail "Screen Recording permission not described"
 grep -q "Microphone" <<<"$PAGE" || fail "microphone permission not described"
 grep -q "Notifications" <<<"$PAGE" || fail "notifications permission not described"
+# 1.3: text and codes are read on the Mac, a link opens only on a click, the capture list can be cleared.
+grep -q "Vision framework" <<<"$PAGE" || fail "Copy Text: read on the Mac by Vision not stated"
+grep -q "only if you click Open" <<<"$PAGE" || fail "QR code links: opened only on a click not stated"
+grep -q "Keep a history of captures" <<<"$PAGE" || fail "capture history and its setting not described"
+grep -q "scrolling screenshot" <<<"$PAGE" || fail "scrolling screenshot not described"
+grep -q "draw on the screen while recording" <<<"$PAGE" || fail "drawing while recording not described"
+grep -q "Pick Color" <<<"$PAGE" || fail "Pick Color not described"
 # Nothing loaded from another origin (scripts, styles, fonts, images, frames); outbound links only to
 # GitHub's privacy statement and the European data protection authorities.
 if grep -Eoi '<(script|link|img|iframe)[^>]+(src|href)="https?://' <<<"$PAGE"; then fail "third-party resource"; fi
