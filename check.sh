@@ -35,6 +35,10 @@ grep -q "Keep a history of captures" <<<"$PAGE" || fail "capture history and its
 grep -q "scrolling screenshot" <<<"$PAGE" || fail "scrolling screenshot not described"
 grep -q "draw on the screen while recording" <<<"$PAGE" || fail "drawing while recording not described"
 grep -q "Pick Color" <<<"$PAGE" || fail "Pick Color not described"
+# 1.4: pointer data for zoom (asked once, kept in the movie file, goes with it when shared).
+grep -q "Keep pointer data for zoom effects" <<<"$PAGE" || fail "pointer data for zoom not described"
+grep -q "goes with it if you share" <<<"$PAGE" || fail "pointer data travelling with a shared movie not stated"
+grep -q "Export with Zoom" <<<"$PAGE" || fail "Export with Zoom not described"
 # Nothing loaded from another origin (scripts, styles, fonts, images, frames); outbound links only to
 # GitHub's privacy statement and the European data protection authorities.
 if grep -Eoi '<(script|link|img|iframe)[^>]+(src|href)="https?://' <<<"$PAGE"; then fail "third-party resource"; fi
